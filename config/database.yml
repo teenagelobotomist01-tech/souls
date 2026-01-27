@@ -1,0 +1,24 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: localhost
+  username: <%= ENV.fetch("DB_USER") { "souls_user" } %>
+  password: <%= ENV.fetch("DB_PASSWORD") { "souls_pass" } %>
+
+development:
+  <<: *default
+  database: souls_development
+
+test:
+  <<: *default
+  database: souls_test
+
+production:
+  <<: *default
+  database: souls_production
+
+production_cache:
+  <<: *default
+  database: souls_production_cache
+
